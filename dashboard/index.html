@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OT Vulnerability Scanner | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-theme">
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="icon"></span>
+                <span class="text">OT Sentinel</span>
+            </div>
+            <div class="status-badge">
+                <span class="pulse-dot"></span>
+                System Operational
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Industrial Asset Analysis</h1>
+            <p class="subtitle">Real-time Drift Detection & Vulnerability Assessment</p>
+        </header>
+
+        <section class="overview-grid">
+            <div class="glass-card stat-card">
+                <h3>Total Assets</h3>
+                <div class="stat-value" id="total-assets">0</div>
+                <div class="stat-trend up">Discovered</div>
+            </div>
+            <div class="glass-card stat-card">
+                <h3>Mean Risk Score</h3>
+                <div class="stat-value" id="avg-risk">0.0</div>
+                <div class="stat-trend warning" id="risk-status">Calculating...</div>
+            </div>
+            <div class="glass-card stat-card">
+                <h3>Detected Drifts</h3>
+                <div class="stat-value" id="total-drifts">0</div>
+                <div class="stat-trend alert">Critical Events</div>
+            </div>
+        </section>
+
+        <section class="charts-row">
+            <div class="glass-card chart-container">
+                <h3>Risk Distribution</h3>
+                <canvas id="riskChart"></canvas>
+            </div>
+            <div class="glass-card chart-container">
+                <h3>Protocol Breakdown</h3>
+                <canvas id="protocolChart"></canvas>
+            </div>
+        </section>
+
+        <section class="assets-section">
+            <div class="glass-card table-card">
+                <div class="card-header">
+                    <h3>Identified Devices</h3>
+                    <button class="btn-refresh" onclick="location.reload()">Refresh Data</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="assets-table">
+                        <thead>
+                            <tr>
+                                <th>Asset IP</th>
+                                <th>Protocol</th>
+                                <th>Vendor/Model</th>
+                                <th>Risk</th>
+                                <th>Drift Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assets-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+        <div class="glass-card modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Device Details</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-content" class="modal-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
