@@ -7,6 +7,8 @@
 
 **A high-performance, hybrid security auditing engine for Critical Infrastructure and Industrial Control Systems (ICS/OT).**
 
+![OT Sentinel Dashboard](assets/dashboard.png)
+
 ---
 
 ## The Mission
@@ -57,9 +59,3 @@ The scanning and auditing logic is mapped against:
 - **NIST SP 800-82**: Guide to Industrial Control Systems (ICS) Security.
 - **IEC 62443**: Security for industrial automation and control systems.
 
----
-
-## Author
-**Sini Kannan**  
-*MSc in Cybersecurity student at IMT Atlantique*  
-*Focus: ICPS Security & DevSecOps*
